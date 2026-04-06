@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Dotrybe"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".SignUpActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ForgotPasswordActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".UserDashboardActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".UserServicesActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AdminLandingActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AdminDashboardActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".OurServicesActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AiToolsActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ContactSupportActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ServiceDetailActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".MyProfileActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".EditProfileActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AdminProfileActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AdminServicesActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AdminBookingsActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AdminUsersActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AdminAiToolsActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AdminNotificationsActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".NotificationsActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AdminContactRequestsActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".AddServiceActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".UserBookingsActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".UserDetailActivity" android:windowSoftInputMode="adjustResize|stateHidden" />
+    </application>
+
+</manifest>

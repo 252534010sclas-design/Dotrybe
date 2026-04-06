@@ -1,0 +1,8 @@
+metric,min_value,description
+min_word_count,300,Minimum number of words required in page body
+min_h1_count,1,At least one H1 heading should be present
+min_h2_count,1,At least one H2 heading is recommended
+min_img_alt_coverage,0.8,80 percent of images should have alt text
+canonical_required,1,Canonical tag should be present
+title_min_length,30,Title tag should have minimum length
+meta_description_min_length,70,Meta description should be present and descriptive

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Main content container where child content will be inflated -->
+    <FrameLayout
+        android:id="@+id/adminContentFrame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Navigation Drawer (include existing drawer) -->
+    <include layout="@layout/drawer_admin_menu" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

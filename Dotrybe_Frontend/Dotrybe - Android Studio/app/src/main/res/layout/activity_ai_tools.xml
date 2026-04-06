@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7F7FF">
+
+    <!-- Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="@drawable/dashboard_background"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/backButton"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@android:color/white"
+            android:contentDescription="Back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/aiTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="18dp"
+            android:text="AI Tools"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            app:layout_constraintStart_toEndOf="@id/backButton"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Header image -->
+    <ImageView
+        android:id="@+id/aiHeaderImage"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/dashboard_background"
+        android:contentDescription="AI header"
+        app:layout_constraintTop_toBottomOf="@id/headerLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Tabs -->
+    <LinearLayout
+        android:id="@+id/tabs"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        app:layout_constraintTop_toBottomOf="@id/aiHeaderImage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btnSeo"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="48dp"
+            android:text="SEO"
+            android:background="@drawable/tab_selected_background"
+            android:textColor="@android:color/white" />
+
+        <Button
+            android:id="@+id/btnScript"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="48dp"
+            android:text="Script"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/tab_unselected_background"
+            android:textColor="@android:color/darker_gray" />
+
+        <Button
+            android:id="@+id/btnCaption"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="48dp"
+            android:text="Caption"
+            android:background="@drawable/tab_unselected_background"
+            android:textColor="@android:color/darker_gray" />
+    </LinearLayout>
+
+    <!-- SEO Content -->
+    <LinearLayout
+        android:id="@+id/seoContent"
+        android:orientation="vertical"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="16dp"
+        app:layout_constraintTop_toBottomOf="@id/tabs"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SEO Analyzer"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/seoUrlInput"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Enter website URL"
+            android:inputType="textUri"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="#F0F0F0" />
+
+        <ProgressBar
+            android:id="@+id/seoProgressBar"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/seoScoreText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="SEO Score: N/A"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#0B57D0"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <TextView
+                        android:id="@+id/seoCriticalText"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="🔴 Critical: 0"
+                        android:background="#FFF3F3"
+                        android:textColor="#D32F2F"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/seoMediumText"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:padding="8dp"
+                        android:text="🟡 Medium: 0"
+                        android:background="#FFF9E6"
+                        android:textColor="#F57C00"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/seoFixesText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="🔧 Top fixes:\n- None"
+                    android:textSize="14sp"
+                    android:textColor="#333"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/seoTimelineText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="⏱️ Timeline: N/A"
+                    android:textSize="14sp"
+                    android:textColor="#333"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/seoPriorityText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="📈 Priority: N/A"
+                    android:textSize="14sp"
+                    android:textColor="#333"
+                    android:visibility="gone" />
+
+                <!-- Hidden raw summary for compatibility -->
+                <TextView
+                    android:id="@+id/seoResultText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:paddingTop="8dp"
+                    android:textSize="14sp"
+                    android:textColor="#666" />
+            </LinearLayout>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/generateSeoBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Analyze SEO"
+            android:backgroundTint="#1976D2"
+            android:textColor="@android:color/white" />
+    </LinearLayout>
+
+    <!-- Script Content - with NestedScrollView for keyboard handling -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scriptScrollContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/tabs"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/scriptContent"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Script Writer"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/scriptTopicInput"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Enter script topic"
+            android:inputType="text"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="#F0F0F0" />
+
+        <EditText
+            android:id="@+id/scriptToneInput"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Tone (professional, casual, fun)"
+            android:inputType="text"
+            android:layout_marginTop="8dp"
+            android:padding="12dp"
+            android:background="#F0F0F0" />
+
+        <ProgressBar
+            android:id="@+id/scriptProgressBar"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/generateScriptBtn"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Generate Script"
+            android:backgroundTint="#1976D2"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="16dp" />
+
+        <!-- Spacer for keyboard -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="50dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Caption Content - with NestedScrollView for keyboard handling -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/captionScrollContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/tabs"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:id="@+id/captionContent"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Caption Generator"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/captionPlatformInput"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Platform (Instagram, TikTok, Twitter)"
+                android:inputType="text"
+                android:layout_marginTop="12dp"
+                android:padding="12dp"
+                android:background="#F0F0F0" />
+
+            <EditText
+                android:id="@+id/captionToneInput"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Tone (professional, casual, fun)"
+                android:inputType="text"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:background="#F0F0F0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Describe your image or video:"
+                android:textSize="14sp"
+                android:textColor="#666"
+                android:layout_marginTop="12dp" />
+
+            <EditText
+                android:id="@+id/captionDescriptionInput"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:hint="e.g., sunset at beach with friends"
+                android:inputType="textMultiLine"
+                android:imeOptions="actionDone"
+                android:maxLines="5"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:gravity="top|start"
+                android:background="#F0F0F0" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp">
+
+                <Button
+                    android:id="@+id/captionImageButton"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="44dp"
+                    android:text="📁 Pick Image"
+                    android:backgroundTint="#E0E0E0"
+                    android:textColor="@android:color/darker_gray"
+                    android:layout_marginEnd="4dp" />
+
+                <TextView
+                    android:id="@+id/captionImageStatusText"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="44dp"
+                    android:gravity="center"
+                    android:text="No image"
+                    android:textSize="12sp"
+                    android:textColor="#999"
+                    android:background="#F9F9F9"
+                    android:padding="8dp" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/captionProgressBar"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/generateCaptionBtn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Generate Captions"
+                android:backgroundTint="#1976D2"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="16dp" />
+
+            <!-- Spacer for keyboard -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="50dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

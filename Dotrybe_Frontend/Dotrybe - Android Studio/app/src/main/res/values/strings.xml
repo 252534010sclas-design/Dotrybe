@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Dotrybe</string>
+    <string name="back_button">Back</string>
+    <string name="service_image">Service image</string>
+</resources>
