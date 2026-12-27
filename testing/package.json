@@ -1,0 +1,17 @@
+{
+  "name": "dotrybe-testing-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated Testing, Security, and Performance Framework for Dotrybe",
+  "scripts": {
+    "generate:excel": "node test-cases/generate_suite.mjs",
+    "test:web": "npx playwright test --config=website/config/playwright.config.mjs",
+    "test:security": "node security/scanners/static_security_scan.mjs"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

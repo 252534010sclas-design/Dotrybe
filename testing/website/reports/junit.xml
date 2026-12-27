@@ -1,0 +1,20 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="4" errors="0" time="0.07988999999999999">
+<testsuite name="auth_and_routing.spec.mjs" timestamp="2026-12-27T18:56:54.592Z" hostname="" tests="4" failures="0" skipped="4" time="0" errors="0">
+<testcase name="Dotrybe Web Authentication &amp; Routing › WEB-001: Unauthenticated root redirects to /login" classname="auth_and_routing.spec.mjs">
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Dotrybe Web Authentication &amp; Routing › WEB-002: Unauthenticated /dashboard redirects to /login" classname="auth_and_routing.spec.mjs">
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Dotrybe Web Authentication &amp; Routing › WEB-014: Admin Login tab hides Create Account and Forgot Password links" classname="auth_and_routing.spec.mjs">
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Dotrybe Web Authentication &amp; Routing › WEB-016: Signup password mismatch shows validation error" classname="auth_and_routing.spec.mjs">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+</testsuites>

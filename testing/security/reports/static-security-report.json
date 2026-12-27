@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-27T18:56:51.931Z",
+  "filesScanned": 92,
+  "totalFindings": 8,
+  "findings": [
+    {
+      "ruleId": "SEC-SECRET-01",
+      "severity": "High",
+      "description": "Default DB password literal present in source",
+      "file": "Dotrybe\\PHP_API\\db.php",
+      "line": 24
+    },
+    {
+      "ruleId": "SEC-CORS-01",
+      "severity": "Medium",
+      "description": "Wildcard CORS origin (*)",
+      "file": "Dotrybe\\PHP_API\\generate_content.php",
+      "line": 3
+    },
+    {
+      "ruleId": "SEC-SSL-01",
+      "severity": "High",
+      "description": "cURL SSL certificate verification disabled",
+      "file": "Dotrybe\\PHP_API\\generate_content.php",
+      "line": 48
+    },
+    {
+      "ruleId": "SEC-CORS-01",
+      "severity": "Medium",
+      "description": "Wildcard CORS origin (*)",
+      "file": "Dotrybe\\PHP_API\\generate_script.php",
+      "line": 3
+    },
+    {
+      "ruleId": "SEC-SSL-01",
+      "severity": "High",
+      "description": "cURL SSL certificate verification disabled",
+      "file": "Dotrybe\\PHP_API\\generate_script.php",
+      "line": 46
+    },
+    {
+      "ruleId": "SEC-CORS-01",
+      "severity": "Medium",
+      "description": "Wildcard CORS origin (*)",
+      "file": "Dotrybe\\PHP_API\\seo_analyze.php",
+      "line": 3
+    },
+    {
+      "ruleId": "SEC-SSL-01",
+      "severity": "High",
+      "description": "cURL SSL certificate verification disabled",
+      "file": "Dotrybe\\PHP_API\\seo_analyze.php",
+      "line": 51
+    },
+    {
+      "ruleId": "SEC-CORS-01",
+      "severity": "Medium",
+      "description": "Wildcard CORS origin (*)",
+      "file": "Dotrybe\\Python_AI_API\\main.py",
+      "line": 15
+    }
+  ]
+}

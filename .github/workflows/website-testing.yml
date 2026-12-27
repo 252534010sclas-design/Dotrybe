@@ -1,0 +1,44 @@
+name: Website Automated Testing
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'web-app/**'
+      - 'testing/website/**'
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  playwright-web-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install & Build web-app
+        working-directory: web-app
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Install Playwright
+        working-directory: testing
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install chromium
+      - name: Run Playwright Smoke & Auth Tests
+        working-directory: testing
+        env:
+          WEB_BASE_URL: http://127.0.0.1:4173
+        run: |
+          npx vite preview --config ../web-app/vite.config.ts --port 4173 --host 127.0.0.1 &
+          sleep 3
+          npm run test:web
+      - name: Upload Playwright Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-playwright-reports
+          path: testing/website/reports/

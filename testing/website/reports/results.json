@@ -1,0 +1,210 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\P\\Mobile_App\\Github  Repo\\testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=website/config/playwright.config.mjs",
+      "--list"
+    ],
+    "configFile": "D:\\P\\Mobile_App\\Github  Repo\\testing\\website\\config\\playwright.config.mjs",
+    "rootDir": "D:/P/Mobile_App/Github  Repo/testing/website/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/P/Mobile_App/Github  Repo/testing/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "D:/P/Mobile_App/Github  Repo/testing/website/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\P\\Mobile_App\\Github  Repo\\testing\\test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {},
+        "name": "",
+        "testDir": "D:\\P\\Mobile_App\\Github  Repo\\testing\\website\\tests",
+        "snapshotDir": "D:\\P\\Mobile_App\\Github  Repo\\testing\\website\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "../reports/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../reports/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "../reports/junit.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 8,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth_and_routing.spec.mjs",
+      "file": "auth_and_routing.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Dotrybe Web Authentication & Routing",
+          "file": "auth_and_routing.spec.mjs",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "WEB-001: Unauthenticated root redirects to /login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9c43f50e8e365fd99e97-b45ebea054d168ac28ba",
+              "file": "auth_and_routing.spec.mjs",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "WEB-002: Unauthenticated /dashboard redirects to /login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9c43f50e8e365fd99e97-4d72b0cef7a6dd49831b",
+              "file": "auth_and_routing.spec.mjs",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "WEB-014: Admin Login tab hides Create Account and Forgot Password links",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9c43f50e8e365fd99e97-974b2f6f8790097b5dcc",
+              "file": "auth_and_routing.spec.mjs",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "WEB-016: Signup password mismatch shows validation error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9c43f50e8e365fd99e97-12a7636d1195b9c23281",
+              "file": "auth_and_routing.spec.mjs",
+              "line": 24,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T18:56:54.513Z",
+    "duration": 79.88999999999999,
+    "expected": 0,
+    "skipped": 4,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
