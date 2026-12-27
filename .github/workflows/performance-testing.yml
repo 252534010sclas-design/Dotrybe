@@ -22,7 +22,9 @@ jobs:
       - name: Run Controlled k6 Load Profile
         env:
           PHP_API_BASE_URL: ${{ github.event.inputs.php_api_base_url }}
-        run: k6 run --summary-export=testing/performance/reports/k6-summary.json testing/performance/scenarios/k6_load_profile.js
+        run: |
+          mkdir -p testing/performance/reports
+          k6 run --summary-export=testing/performance/reports/k6-summary.json testing/performance/scenarios/k6_load_profile.js
       - name: Upload Performance Report
         if: always()
         uses: actions/upload-artifact@v4
