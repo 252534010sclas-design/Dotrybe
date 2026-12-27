@@ -22,6 +22,7 @@ jobs:
       - name: Build Android Debug APK
         working-directory: Dotrybe_Frontend/Dotrybe - Android Studio
         run: |
+          sed -i 's/\r$//' gradlew
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
       - name: Validate Appium Test Syntax
