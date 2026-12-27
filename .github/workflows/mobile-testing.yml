@@ -3,9 +3,6 @@ name: Mobile Application Automated Testing
 on:
   push:
     branches: [ main ]
-    paths:
-      - 'Dotrybe_Frontend/**'
-      - 'testing/mobile/**'
   pull_request:
     branches: [ main ]
   workflow_dispatch:

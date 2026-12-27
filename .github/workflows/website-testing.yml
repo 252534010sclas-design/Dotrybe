@@ -3,9 +3,6 @@ name: Website Automated Testing
 on:
   push:
     branches: [ main ]
-    paths:
-      - 'web-app/**'
-      - 'testing/website/**'
   pull_request:
     branches: [ main ]
   workflow_dispatch:
